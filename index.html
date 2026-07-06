@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>렌매시 운영체계 · 킥오프 리포트 — 렌탈클리닉 · 파이브스톤</title>
+<style>
+/* ============================================================
+   브랜드 토큰 — 파이브스톤/렌탈클리닉
+   잉크(본문/다크밴드) · 딥틸(룰·바·번호·다크밴드 강조) · 라벨(밝은 종이 위 소형 텍스트).
+   대비 규칙: 딥틸 #0A7A67은 룰/번호/다크밴드에만. 밝은 종이 라벨은 #1F3D63.
+   ============================================================ */
+:root{
+  --navy-deep:#0E1826; --navy:#152238; --navy-bright:#1F3D63; --ink:#17243D;
+  --gold:#0A7A67; --gold-soft:rgba(10,122,103,.42); --sage:#7FA9A0;
+  --accent-light:#6EE7CF; --accent-ink:#0A6356; --label:#1F3D63;
+  --ivory:#EAF1F8; --paper:#FFFFFF; --paper-2:#F4F7FB;
+  --line:#E3E9F2; --muted:#556174; --muted-2:#7C8AA0;
+}
+:root,body{margin:0;word-break:keep-all;overflow-wrap:break-word}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:"Pretendard","Malgun Gothic","Segoe UI",sans-serif;font-size:17px;line-height:1.7}
+h1,h2,h3,h4,p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 48px}
+
+/* ---------- progress + nav ---------- */
+.progress{position:fixed;left:0;top:0;height:3px;width:0%;background:linear-gradient(90deg,var(--navy-bright),var(--gold));z-index:90}
+.nav{position:sticky;top:0;z-index:80;background:rgba(14,24,38,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(110,231,207,.28)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav .mark{color:var(--ivory);font-weight:800;font-size:14px;letter-spacing:.08em}
+.nav .links{display:flex;gap:4px}
+.nav a{color:rgba(234,241,248,.78);text-decoration:none;font-size:13.5px;font-weight:700;padding:7px 12px;border-radius:999px}
+.nav a:hover{color:#fff;background:rgba(234,241,248,.10)}
+.nav a.active{color:var(--ink);background:var(--accent-light)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:88vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;
+  background:radial-gradient(circle at 80% 18%,rgba(110,231,207,.14),transparent 30%),linear-gradient(135deg,#0E1826 0%,#17243D 48%,#20344F 100%);color:var(--ivory)}
+.hero::after{content:"";position:absolute;inset:20px;border:1px solid rgba(234,241,248,.24);pointer-events:none;z-index:2}
+.hero .inner{position:relative;z-index:3;padding:64px 0 88px}
+.hero .topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:96px}
+.hero .brand{display:flex;align-items:center;gap:13px;font-weight:800;font-size:21px;letter-spacing:.06em}
+.hero .brand .sq{width:16px;height:16px;border-radius:4px;background:linear-gradient(135deg,var(--accent-light),var(--gold));display:inline-block}
+.hero .doc-tag{font-size:12.5px;font-weight:800;letter-spacing:.2em;color:var(--accent-light)}
+.eyebrow-line{display:inline-flex;align-items:center;gap:12px;color:var(--accent-light);font-size:13px;font-weight:800;letter-spacing:.22em}
+.eyebrow-line::before{content:"";width:44px;height:1px;background:var(--gold-soft)}
+.hero h1{margin-top:18px;font-size:60px;line-height:1.14;font-weight:800;letter-spacing:-.02em;color:#fff}
+.hero .lede{margin-top:22px;font-size:19px;line-height:1.7;color:rgba(234,241,248,.90);max-width:680px;font-weight:600}
+.hero .meta{display:flex;gap:10px;margin-top:38px;flex-wrap:wrap}
+.hero .chip{padding:8px 16px;border:1px solid rgba(234,241,248,.32);border-radius:999px;font-size:13px;font-weight:700;color:rgba(234,241,248,.92)}
+.hero .chip.gold{border-color:var(--accent-light);color:var(--accent-light)}
+
+/* ---------- section scaffolding ---------- */
+.sec-pad{padding:92px 0 100px}
+.sec-head{display:flex;align-items:flex-end;gap:22px;margin-bottom:14px}
+.sec-no{font-size:62px;font-weight:800;color:transparent;-webkit-text-stroke:1.4px var(--gold);line-height:1}
+.sec-kicker{font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--label)}
+.sec-title{font-size:38px;font-weight:800;line-height:1.22;letter-spacing:-.02em;margin-top:6px;color:var(--ink)}
+.sec-desc{margin-top:16px;font-size:17.5px;color:var(--muted);max-width:780px;font-weight:600}
+.gold-rule{width:64px;height:3px;background:var(--gold);margin:24px 0 0}
+.paper-alt{background:linear-gradient(180deg,var(--paper-2),var(--paper))}
+.block-label{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.18em;color:var(--navy-bright);margin:60px 0 20px}
+.block-label::before{content:"";width:30px;height:1px;background:var(--gold)}
+
+/* ---------- tags ---------- */
+.tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.01em;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--label);background:var(--paper-2);margin-left:6px;vertical-align:middle;white-space:nowrap}
+.tag.ceo{color:var(--accent-ink);border-color:rgba(10,122,103,.5);background:rgba(10,122,103,.09)}
+.tag.gainge{color:var(--navy-bright);border-color:#C9D6E8;background:#EEF3FA}
+
+/* ---------- components ---------- */
+.effect{display:grid;grid-template-columns:60px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+.effect:last-child{border-bottom:1px solid var(--line)}
+.effect .no{font-size:26px;font-weight:800;color:var(--gold)}
+.effect h4{font-size:19px;font-weight:800;margin-bottom:6px;color:var(--ink)}
+.effect p{font-size:15.5px;color:var(--muted);line-height:1.72}
+.callout{margin-top:52px;padding:30px 38px;background:var(--navy-deep);color:var(--ivory);font-size:20px;font-weight:700;line-height:1.7;border-left:6px solid var(--accent-light)}
+.callout .em{color:var(--accent-light)}
+.chain{display:flex;gap:0;margin-top:8px}
+.chain .step{flex:1;position:relative;background:#fff;border:1px solid var(--line);padding:24px 18px;text-align:center}
+.chain .step+.step{margin-left:34px}
+.chain .step+.step::before{content:"→";position:absolute;left:-28px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:22px;font-weight:800}
+.chain .step b{display:block;font-size:19px;font-weight:800;margin-bottom:6px;color:var(--ink)}
+.chain .step span{font-size:14px;color:var(--muted);line-height:1.55;display:block}
+.chain .step::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--navy-bright)}
+.chain .step:nth-child(even)::after{background:var(--gold)}
+.insights{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:8px}
+.insight{background:#fff;border:1px solid var(--line);border-left:5px solid var(--navy-bright);padding:26px 28px}
+.insight:nth-child(even){border-left-color:var(--gold)}
+.insight .cap{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--label);margin-bottom:9px}
+.insight h4{font-size:20px;font-weight:800;margin-bottom:10px;color:var(--ink)}
+.insight p{font-size:15px;color:var(--muted);line-height:1.74}
+.flow{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:8px}
+.flow::before{content:"";position:absolute;left:4%;right:4%;top:13px;height:1px;background:linear-gradient(90deg,rgba(10,122,103,0),rgba(10,122,103,.85),rgba(127,169,160,.5))}
+.flow .phase{position:relative;z-index:1}
+.flow .dot{width:13px;height:13px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(10,122,103,.14);margin-bottom:16px}
+.flow .phase:nth-child(even) .dot{background:var(--sage)}
+.flow .wk{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--label);margin-bottom:4px}
+.flow h4{font-size:17px;font-weight:800;line-height:1.3;margin-bottom:10px;color:var(--ink)}
+.flow ul{margin:0;padding-left:16px;font-size:13.8px;color:var(--muted);line-height:1.66}
+.decl{background:radial-gradient(circle at 24% 18%,rgba(110,231,207,.12),transparent 30%),linear-gradient(135deg,#0E1826 0%,#17243D 54%,#20344F 100%);color:var(--ivory);text-align:center}
+.decl .inner{padding:112px 0 116px}
+.decl .label{display:inline-flex;align-items:center;gap:10px;color:var(--accent-light);font-size:11.5px;font-weight:800;letter-spacing:.2em;margin-bottom:18px}
+.decl .label::before,.decl .label::after{content:"";width:30px;height:1px;background:rgba(110,231,207,.75)}
+.decl .big{font-size:52px;font-weight:800;line-height:1.24;color:#fff;max-width:940px;margin:0 auto}
+.decl .big .gold{color:var(--accent-light)}
+.decl .subline{margin-top:24px;font-size:20px;font-weight:700;color:rgba(234,241,248,.88)}
+.poem{margin-top:8px;position:relative;background:#fff;border:1px solid var(--line);border-top:5px solid var(--gold);padding:56px 72px;text-align:center}
+.poem::before{content:"\201C";position:absolute;left:46px;top:16px;font-size:88px;color:rgba(10,122,103,.34);font-weight:800;line-height:1}
+.poem p{font-size:20px;line-height:1.95;font-weight:700;color:var(--ink)}
+.poem p+p{margin-top:20px}
+.next{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.n-card{background:#fff;border:1px solid var(--line);padding:30px}
+.n-card.navy{background:var(--navy-deep);color:var(--ivory);border-color:var(--navy-deep)}
+.n-card .no{font-size:13.5px;font-weight:800;letter-spacing:.16em;color:var(--label);margin-bottom:14px}
+.n-card.navy .no{color:var(--accent-light)}
+.n-card h4{font-size:20px;font-weight:800;margin-bottom:9px;color:var(--ink)}
+.n-card.navy h4{color:#fff}
+.n-card p{font-size:14.5px;line-height:1.72;color:var(--muted)}
+.n-card.navy p{color:rgba(234,241,248,.84)}
+.final{margin-top:66px;text-align:center}
+.final .line{font-size:32px;font-weight:800;line-height:1.5;color:var(--ink)}
+.final .line .gold{color:var(--gold)}
+footer{background:var(--navy-deep);color:rgba(234,241,248,.72)}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;padding:34px 48px;font-size:13px;font-weight:700}
+
+/* ---------- responsive / print ---------- */
+@media (max-width:1080px){
+  .wrap{padding:0 30px}
+  .insights{grid-template-columns:1fr}
+  .chain{flex-direction:column}.chain .step+.step{margin-left:0;margin-top:30px}
+  .chain .step+.step::before{left:50%;top:-26px;transform:translateX(-50%) rotate(90deg)}
+  .flow,.next{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:40px}.decl .big{font-size:36px}.sec-title{font-size:30px}
+  .poem{padding:44px 32px}
+  .nav .links{display:none}
+}
+@media print{
+  .nav,.progress{display:none!important}
+  body{background:#fff}
+  .hero{min-height:auto}.hero .inner{padding:48px 0}
+  .insight,.n-card,.poem,.effect,.chain .step,.flow .phase{break-inside:avoid}
+  .decl .inner{padding:64px 0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ---------- quiet edit layer ---------- */
+#rp-edit-root{position:fixed;right:18px;bottom:18px;z-index:200;display:flex;align-items:center;gap:8px;font-family:inherit}
+#rp-edit-toggle{width:40px;height:40px;border-radius:50%;border:1px solid rgba(23,36,61,.25);background:rgba(255,255,255,.85);color:var(--ink);font-size:17px;cursor:pointer;opacity:.4;transition:opacity .2s;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+#rp-edit-toggle:hover{opacity:1}
+body.rp-editing #rp-edit-toggle{opacity:1;background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+#rp-edit-bar{display:none;align-items:center;gap:7px;padding:7px 10px;border-radius:999px;border:1px solid rgba(23,36,61,.2);background:rgba(255,255,255,.95);box-shadow:0 10px 28px rgba(0,0,0,.16)}
+body.rp-editing #rp-edit-bar{display:flex}
+#rp-edit-bar button{height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(23,36,61,.22);background:#fff;color:var(--ink);font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+#rp-edit-bar button:hover{background:var(--ink);color:#fff}
+#rp-edit-bar button.gold{border-color:var(--gold);background:var(--gold);color:#fff}
+#rp-edit-status{font-size:11.5px;font-weight:700;color:var(--muted);max-width:150px;white-space:nowrap}
+body.rp-editing [contenteditable="true"]:hover{outline:1px dashed rgba(10,122,103,.7);outline-offset:3px}
+body.rp-editing [contenteditable="true"]:focus{outline:2px dashed rgba(10,122,103,.95);outline-offset:3px;border-radius:3px}
+@media print{#rp-edit-root{display:none!important}}
+</style>
+</head>
+<body class="">
+<div class="progress" id="progress" style="width: 99.9943%;"></div>
+
+<header class="hero" id="top">
+  <div class="wrap inner">
+    <div class="topline">
+      <div class="brand"><span class="sq"></span>렌탈클리닉 · 파이브스톤</div>
+      <div class="doc-tag">렌매시 구축 · 킥오프 리포트</div>
+    </div>
+    <div class="eyebrow-line">FIVESTONE · 가인지컨설팅그룹</div>
+    <h1>대표님이 만든 시스템을<br>회사가 돌아가는 방식으로</h1>
+    <p class="lede">킥오프에서 확인한 것, 그리고 렌탈클리닉이 이미 만든 CRM센터를 조직문화·인사·경영계획·성과가 하나로 맞물린 운영체계 '렌매시'로 세우는 길입니다.</p>
+    <div class="meta">
+      <span class="chip gold">2026.07.06 · 킥오프 1회차</span>
+      <span class="chip">8주 구축 로드맵</span>
+      <span class="chip">기준: CRM센터 v2.1 · 콕핏 v1.7</span>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <div class="mark">렌매시 · RENMESI</div>
+    <div class="links">
+      <a href="#s1" class="">우리가 이해한 것</a>
+      <a href="#s2" class="">2층 구조</a>
+      <a href="#s3" class="">7기둥 체계</a>
+      <a href="#s4" class="">두 축 성과</a>
+      <a href="#s5" class="">8주 로드맵</a>
+      <a href="#s6" class="active">함께 정할 것</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════ 序 · 우리가 이해한 것 ══════ -->
+<section id="s1" class="sec-pad">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-no">序</div><div>
+      <div class="sec-kicker">PREFACE · 우리가 이해한 것</div>
+      <h2 class="sec-title">이미 좋은 구조의 시스템을 만들고 계셨습니다</h2>
+    </div></div>
+    <div class="gold-rule"></div>
+    <p class="sec-desc">대표님이 기획한 CRM센터는 상담·계약·지원금·지식·성과를 하나로 잇는 완성도 높은 실행 도구입니다.</p>
+    <div class="effect"><div class="no">01</div><div><h4>자동으로 도는 유입</h4><p>미소·카카오 비즈니스 채널·메타 문의가 구글시트로 자동 인입되고, 팀장 순서로 자동 분배되며, 영업폰 명함·인사 메시지까지 자동 발송됩니다 — 이미 운영 중.</p></div></div>
+    <div class="effect"><div class="no">02</div><div><h4>상담의 조종석, 콕핏</h4><p>전화 뒷 4자리 검색 → 고객 360 카드 → 상태 버튼 10종 → 클로징 패널 → 지원금 3단 조회(7개 브랜드 24,555건)까지 한 화면에서.</p></div></div>
+    <div class="effect"><div class="no">03</div><div><h4>지식이 쌓이는 구조</h4><p>상담 속 '배운 점' → 금요일 지식수확 → 지식카드 80장 → 신입 5일 온보딩·주간 퀴즈로 되먹임. 사람이 바뀌어도 같은 수준을 겨냥한 학습 순환.</p></div></div>
+    <div class="effect"><div class="no">04</div><div><h4>성과를 게임으로</h4><p>성과리그가 전환·지원금 효율·소개·확장 네 축으로 상담 성과를 점수·왕좌·성장 곡선으로 보여줍니다.</p></div></div>
+    <div class="effect"><div class="no">05</div><div><h4>대표님을 돕는 AI 에이전트</h4><p>일 마감·지급 대사·단가 인테이크·지식수확 등 7종을 말 한마디로 호출. 반복 실무를 시스템이 대신합니다.</p></div></div>
+    <div class="callout">이번 8주는 대표님이 만든 것을 <span class="em">대체하지 않습니다.</span> 그 위에 '사람이 바뀌어도 같은 수준'으로 회사가 돌아가게 하는 기준을 얹습니다.</div>
+  </div>
+</section>
+
+<!-- ══════ I · 2층 구조 ══════ -->
+<section id="s2" class="sec-pad paper-alt">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-no">I</div><div>
+      <div class="sec-kicker">STRUCTURE · 2층 구조</div>
+      <h2 class="sec-title">도구 위에 '회사가 돌아가는 방식'을 얹습니다</h2>
+    </div></div>
+    <div class="gold-rule"></div>
+    <p class="sec-desc">렌매시는 두 층입니다. 아래층은 대표님이 만든 CRM센터(도구·실행), 위층은 그 도구를 회사의 기준·목표·사람·평가·법으로 감싸는 운영체계입니다. 이 둘이 맞물릴 때 도구가 '회사'가 됩니다.</p>
+    <div class="insights">
+      <div class="insight">
+        <div class="cap">아래층 · 도구와 실행</div>
+        <h4>CRM센터 <span class="tag ceo">대표님이 이미 완성</span></h4>
+        <p>콕핏 · 지원금계산기 · 지식엔진 · 성과리그 · AI 에이전트 7종 · 메시지 라이브러리. 매일 실제 일이 돌아가는 곳이며, 이번 컨설팅이 재발명하지 않는 자산입니다.</p>
+      </div>
+      <div class="insight">
+        <div class="cap">위층 · 회사의 기준</div>
+        <h4>렌매시 운영체계 <span class="tag gainge">함께 세울 곳</span></h4>
+        <p>미션 · 조직문화 · 경영계획 · 인사/보상 · 평가 · 준법. 담당자가 바뀌고 도구가 흔들려도 회사의 판단 기준과 약속은 유지되게 하는 층입니다.</p>
+      </div>
+    </div>
+    <div class="callout">도구는 <span class="em">'어떻게'</span>를 잘합니다. 운영체계는 <span class="em">'왜·무엇을·누가·얼마나·어디까지'</span>를 정합니다.</div>
+  </div>
+</section>
+
+<!-- ══════ II · 7기둥 체계 ══════ -->
+<section id="s3" class="sec-pad">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-no">II</div><div>
+      <div class="sec-kicker">SYSTEM · 목차 체계</div>
+      <h2 class="sec-title">렌매시를 이루는 7개 기둥</h2>
+    </div></div>
+    <div class="gold-rule"></div>
+    <p class="sec-desc">기준(왜) → 실행(어떻게) → 점검(얼마나) 순서로 목차를 세웠습니다.<br>대표님의 CRM센터는 4번 '실행 엔진'에 통째로 앉고, 그 위·아래를 운영체계가 감쌉니다.</p>
+
+    <div class="effect"><div class="no">0</div><div><h4>개요 · 정체성 · 사용법 <span class="tag gainge">함께 확정</span></h4><p>렌매시 사용법과 회사 정체성(법인 파이브스톤 / 브랜드 렌탈클리닉 / 대표번호 1522-8399 / 사업자·주소)을 하나의 기준으로 고정합니다.</p></div></div>
+    <div class="effect"><div class="no">1</div><div><h4>미션 · 핵심가치 · 조직문화 <span class="tag ceo">대표 제공</span> <span class="tag gainge">가인지 구조화</span></h4><p>사업의 이유(미션), 핵심가치 '정직', 일 잘하는 공통 기준(파이브스톤 웨이), 그리고 회사가 향하는 모습(비전하우스).</p></div></div>
+    <div class="effect"><div class="no">2</div><div><h4>경영계획 · 목표 · 리듬 <span class="tag gainge">가인지 기반</span></h4><p>하반기 경영계획 캔버스(두 축: DB 확보·계약 전환), 핵심 숫자 목표, 경영 캘린더(일·주·월 리듬), 대표 결정 큐.</p></div></div>
+    <div class="effect"><div class="no">3</div><div><h4>인사 · 근무제도 · 보상 <span class="tag gainge">근로기준법</span></h4><p>정규직과 3.3% 프리랜서를 선택할 수 있는 구조, 위촉계약·취업규칙, 건별 인센티브·보상 규정을 제도로 완성합니다.</p></div></div>
+    <div class="effect"><div class="no">4</div><div><h4>실행 엔진 · CRM센터 <span class="tag ceo">대표님 완성</span></h4><p>유입 → 상담 → 계약 → 마감 → 지식의 밸류체인. 대표님이 만든 도구가 그대로 이 기둥에 앉습니다(아래 도식 참조).</p></div></div>
+    <div class="effect"><div class="no">5</div><div><h4>성과 · 평가 <span class="tag gainge">함께 완성</span></h4><p>마케팅 성과(리드)와 상담 성과(성과리그)를 나란히 세우고, 인사·보상 평가와 연결할 수 있는 틀을 마련합니다.</p></div></div>
+    <div class="effect"><div class="no">6</div><div><h4>준법 · 리스크 · 정보보안 <span class="tag ceo">이미 심어둠</span> <span class="tag gainge">제도화</span></h4><p>전화영업·문자·개인정보·소비자보호를 대표님이 이미 도구에 심어두셨습니다. 이를 계약·교육·평가로 굳힙니다.</p></div></div>
+
+    <div class="block-label">4번 실행 엔진 · 밸류체인</div>
+    <div class="chain">
+      <div class="step"><b>유입</b><span>미소·카카오·메타·전화 인입</span></div>
+      <div class="step"><b>상담·전환</b><span>콕핏 360 카드·상태·클로징</span></div>
+      <div class="step"><b>견적·계약</b><span>지원금 3단·승인·견적서</span></div>
+      <div class="step"><b>마감·사후</b><span>일 마감·세그먼트 재접점</span></div>
+      <div class="step"><b>지식순환</b><span>배운 점 → 지식카드 → 재교육</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ III · 두 축 성과 (리드) ══════ -->
+<section id="s4" class="sec-pad paper-alt">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-no">III</div><div>
+      <div class="sec-kicker">PERFORMANCE · 두 축 성과</div>
+      <h2 class="sec-title">마케팅도 상담처럼, 성과를 숫자로</h2>
+    </div></div>
+    <div class="gold-rule"></div>
+    <p class="sec-desc">두 사업 축 — ① 양질의 DB 확보 ② 계약 전환 — 은 지금 성과 측정이 상담 한쪽에만 있습니다. 리드(마케팅) 성과를 대칭으로 세우면 두 축이 완성됩니다.</p>
+    <div class="insights">
+      <div class="insight">
+        <div class="cap">① 마케팅 성과 · 리드</div>
+        <h4>새로 세울 곳 <span class="tag gainge">논의</span></h4>
+        <p>채널별 리드 수 · 획득단가(CPA) · <b>리드의 질</b>(상담 연결 → 계약 전환) · 발행량 대비 효율 · 유입경로별 성과. 근거 데이터는 이미 콕핏의 '유입경로 필수 입력'에 쌓이고 있어, 새 도구 없이 집계만 세우면 됩니다.</p>
+      </div>
+      <div class="insight">
+        <div class="cap">② 상담 성과 · 전환</div>
+        <h4>이미 도는 성과리그 <span class="tag ceo">대표님 완성</span></h4>
+        <p>전환 40 · 지원금 효율 25 · 소개 20 · 확장 15의 종합 점수. 상담사 성과를 공정하게(난이도 보정·경쟁대응 제외) 측정하는 게임화가 이미 작동합니다.</p>
+      </div>
+    </div>
+    <div class="callout">리드가 숫자로 보이면, 외주를 유지할지 정리할지·콘텐츠 발행을 얼마나 늘릴지가 <span class="em">느낌이 아니라 근거</span>로 결정됩니다.</div>
+  </div>
+</section>
+
+<!-- ══════ 선언 밴드 ══════ -->
+<section class="decl">
+  <div class="wrap inner">
+    <div class="label">렌매시의 정의</div>
+    <div class="big">저장소가 아니라, <span class="gold">사람이 바뀌어도</span><br>같은 수준으로 일하게 만드는 기준.</div>
+    <p class="subline">대표님이 만든 도구가, 회사가 돌아가는 방식이 되도록.</p>
+  </div>
+</section>
+
+<!-- ══════ IV · 8주 로드맵 ══════ -->
+<section id="s5" class="sec-pad">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-no">IV</div><div>
+      <div class="sec-kicker">ROADMAP · 8주 정합</div>
+      <h2 class="sec-title">8주에 무엇을 세우나</h2>
+    </div></div>
+    <div class="gold-rule"></div>
+    <p class="sec-desc">대표님이 이번 주 CRM센터를 전사 가동하시는 만큼, 착수 주간에는 함께 점검할 최소 기준부터 세우고, 이후 4대 기반을 순서대로 얹습니다.</p>
+    <div class="flow">
+      <div class="phase"><div class="dot"></div><div class="wk">7월 W1</div><h4>착수·정렬<br>+ 가드레일</h4><ul><li>경영계획 캔버스 착수</li><li>회사 정체성 단일화</li><li>착수주간 최소 점검(보상 안내·두낫콜·야간콜)</li></ul></div>
+      <div class="phase"><div class="dot"></div><div class="wk">7월 W2~3</div><h4>파이브스톤 웨이<br>· 경영 캘린더</h4><ul><li>일 잘하는 공통 기준 문장화</li><li>일정·리듬 내재화</li><li>주간 점검 지표 정의</li></ul></div>
+      <div class="phase"><div class="dot"></div><div class="wk">8월 W1</div><h4>근로기준법<br>시스템</h4><ul><li>위촉·보상 규정</li><li>취업규칙 정비</li><li>전화영업 컴플라이언스</li></ul></div>
+      <div class="phase"><div class="dot"></div><div class="wk">8월 W2~4</div><h4>목차·매뉴얼화<br>+ 성과 정합</h4><ul><li>7기둥 운영 매뉴얼</li><li>마케팅·상담 성과를 평가와 연결</li><li>렌매시 탑재·오픈</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ V · 함께 정할 것 ══════ -->
+<section id="s6" class="sec-pad paper-alt">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-no">V</div><div>
+      <div class="sec-kicker">NEXT · 함께 정할 것</div>
+      <h2 class="sec-title">대표님이 정해주실 것</h2>
+    </div></div>
+    <div class="gold-rule"></div>
+    <div class="poem"><p>대표님은 이미 '무엇을 만들지'를 아셨습니다.<br>저희는 그것이 '회사가 되도록', 곁에서 기준을 세우겠습니다.</p></div>
+    <div class="next">
+      <div class="n-card"><div class="no">하나</div><h4>미션과 철학</h4><p>사업의 이유와 각 기능의 철학. 콘텐츠는 대표님이 주시고, 문장·구조화를 지원하겠습니다.</p></div>
+      <div class="n-card navy"><div class="no">둘</div><h4>핵심 결정</h4><p>보상 단가, 지원금 승인 경계값, 통화 데이터 엔진, 실시간 운영 — 결정 대기 사안을 경영 리듬으로 하나씩 확정합니다.</p></div>
+      <div class="n-card"><div class="no">셋</div><h4>데이터 공유</h4><p>성과 실집계, 계약·리드 현황, 인력 계약 현행본. 가설이 아니라 실제 숫자로 8주를 채웁니다.</p></div>
+    </div>
+    <div class="final"><p class="line">도구는 대표님이, 기준은 함께 — <span class="gold">렌매시로 하나되게.</span></p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>렌탈클리닉 · 파이브스톤</span><span>렌매시 운영체계 킥오프 리포트 · 가인지컨설팅그룹 · 2026.07.06</span></div>
+</footer>
+
+<script>
+(function(){
+var FILE_NAME=decodeURIComponent((location.pathname.split('/').pop()||'report.html'));
+var DRAFT_KEY='rp-draft:'+FILE_NAME;
+var EDIT_SEL='h1,h2,h3,h4,p,li,.chip,.doc-tag,.eyebrow-line,.sec-kicker,.block-label,.decl .label,.n-card .no,.insight .cap,.flow .wk,.chain .step b,.chain .step span,footer span,.brand,.mark';
+var editing=false,saveTimer=null,statusEl=null;
+
+function initReport(){
+  var bar=document.getElementById('progress');
+  function onScroll(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';}
+  document.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var links=Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var map={};links.forEach(function(a){var id=a.getAttribute('href').slice(1);var el=document.getElementById(id);if(el)map[id]=a;});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){links.forEach(function(a){a.classList.remove('active')});var a=map[e.target.id];if(a)a.classList.add('active');}
+    });},{rootMargin:'-30% 0px -60% 0px'});
+    Object.keys(map).forEach(function(id){io.observe(document.getElementById(id))});
+  }
+}
+function snapshot(){
+  var clone=document.body.cloneNode(true);
+  var root=clone.querySelector('#rp-edit-root');if(root)root.remove();
+  clone.classList.remove('rp-editing');
+  clone.querySelectorAll('[contenteditable]').forEach(function(el){el.removeAttribute('contenteditable');el.removeAttribute('spellcheck');});
+  return clone.innerHTML;
+}
+function setStatus(t){if(statusEl)statusEl.textContent=t;}
+function scheduleDraft(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(function(){
+    try{localStorage.setItem(DRAFT_KEY,snapshot());setStatus('임시 저장됨');}catch(e){setStatus('임시 저장 실패');}
+  },500);
+}
+function setEditing(on){
+  editing=on;
+  document.body.classList.toggle('rp-editing',on);
+  document.querySelectorAll(EDIT_SEL).forEach(function(el){
+    if(el.closest('#rp-edit-root')||el.closest('.nav'))return;
+    if(on){el.setAttribute('contenteditable','true');el.setAttribute('spellcheck','false');}
+    else{el.removeAttribute('contenteditable');el.removeAttribute('spellcheck');}
+  });
+  setStatus(on?'편집 모드 · Enter=줄내림':'');
+}
+function saveHTML(){
+  setEditing(false);
+  var doc=document.documentElement.cloneNode(true);
+  var root=doc.querySelector('#rp-edit-root');if(root)root.remove();
+  doc.querySelector('body').classList.remove('rp-editing');
+  doc.querySelectorAll('[contenteditable]').forEach(function(el){el.removeAttribute('contenteditable');el.removeAttribute('spellcheck');});
+  var html='<!doctype html>\n'+doc.outerHTML;
+  if(window.showSaveFilePicker){
+    window.showSaveFilePicker({suggestedName:FILE_NAME,types:[{description:'HTML',accept:{'text/html':['.html']}}]})
+      .then(function(h){return h.createWritable().then(function(w){return w.write(html).then(function(){return w.close()})})})
+      .then(function(){setStatus('HTML 저장 완료');setEditing(true);})
+      .catch(function(){setEditing(true);});
+  }else{
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+    a.download=FILE_NAME;a.click();URL.revokeObjectURL(a.href);
+    setStatus('HTML 다운로드됨');setEditing(true);
+  }
+}
+function resetDraft(){
+  if(!confirm('임시 저장본을 버리고 파일 원본으로 되돌릴까요?'))return;
+  try{localStorage.removeItem(DRAFT_KEY);}catch(e){}
+  location.reload();
+}
+function initEditor(){
+  var root=document.createElement('div');root.id='rp-edit-root';
+  root.innerHTML='<div id="rp-edit-bar">'
+    +'<button id="rp-save" class="gold" title="수정본을 완성된 HTML 파일로 저장">HTML로 저장</button>'
+    +'<button id="rp-reset" title="임시 저장본을 버리고 원본으로">초기화</button>'
+    +'<span id="rp-edit-status"></span></div>'
+    +'<button id="rp-edit-toggle" title="편집 (Ctrl/Cmd+E)">✎</button>';
+  document.body.appendChild(root);
+  statusEl=root.querySelector('#rp-edit-status');
+  root.querySelector('#rp-edit-toggle').addEventListener('click',function(){setEditing(!editing);});
+  root.querySelector('#rp-save').addEventListener('click',saveHTML);
+  root.querySelector('#rp-reset').addEventListener('click',resetDraft);
+  document.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&(e.key==='e'||e.key==='E')){e.preventDefault();setEditing(!editing);}
+    if(editing&&e.key==='Enter'&&e.target.isContentEditable){e.preventDefault();document.execCommand('insertLineBreak');}
+  });
+  document.addEventListener('input',function(e){if(editing&&e.target.isContentEditable)scheduleDraft();});
+  document.addEventListener('paste',function(e){
+    if(!editing||!e.target.isContentEditable)return;
+    e.preventDefault();
+    var t=(e.clipboardData||window.clipboardData).getData('text/plain');
+    document.execCommand('insertText',false,t);
+  });
+}
+try{
+  var draft=localStorage.getItem(DRAFT_KEY);
+  if(draft)document.body.innerHTML=draft;
+}catch(e){}
+initReport();
+initEditor();
+try{if(localStorage.getItem(DRAFT_KEY))setStatus('임시 저장본 표시 중');}catch(e){}
+})();
+</script>
+
+
+</body></html>
